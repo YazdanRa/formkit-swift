@@ -212,6 +212,29 @@ extension FormKitRendererTests {
         XCTAssertTrue(session.formErrorMessage?.localizedCaseInsensitiveContains("minimum") == true)
     }
 
+    func testValidationMapsEscapedUnicodeKeyToNestedField() throws {
+        let session = FormKitRenderer().makeFormSession(
+            schemaJSON: """
+            {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "object",
+                  "properties": { "café/~code": { "type": "string", "minLength": 2 } }
+                }
+              }
+            }
+            """,
+            instanceJSON: #"{"group":{"café/~code":"x"}}"#
+        )
+
+        XCTAssertFalse(session.validate())
+        XCTAssertEqual(session.firstInvalidFieldID, "#/group/café~1~0code")
+
+        session.setStringValue("ok", for: tryUnwrapField("café/~code", in: session))
+        XCTAssertTrue(session.validate())
+    }
+
     func testDependentRequiredOnlyAppliesWhenTriggerIsPresent() throws {
         let session = FormKitRenderer().makeFormSession(schemaJSON: dependentRequiredSchema, instanceJSON: nil)
 

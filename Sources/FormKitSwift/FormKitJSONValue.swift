@@ -140,7 +140,7 @@ public enum FormKitJSONValue: Codable, Equatable, Sendable {
         switch self {
         case .object(let value):
             return .object(.init(uniqueKeysWithValues: value.map {
-                ($0.key, $0.value.jsonSchemaValue)
+                (JSONKey($0.key), $0.value.jsonSchemaValue)
             }))
         case .array(let value):
             return .array(value.map(\.jsonSchemaValue))
