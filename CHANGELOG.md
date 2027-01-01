@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/YazdanRa/formkit-swift/compare/v1.11.0...v1.11.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **validation:** support swift-json-schema 0.16.0 ([023320a](https://github.com/YazdanRa/formkit-swift/commit/023320a0d48f81af9308794e89a7d2c093aa0289))
+
 ## [1.11.0](https://github.com/YazdanRa/formkit-swift/compare/v1.10.0...v1.11.0) (2026-11-19)
 
 
